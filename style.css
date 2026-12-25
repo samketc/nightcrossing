@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+body{margin:0;background:#10102b;color:#fff1cf;font-family:Georgia,serif}
+canvas{position:fixed;width:100%;height:100%;image-rendering:pixelated}
+main{position:relative;width:min(88%,1250px);margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:5vh 0 6vh}
+header,.brand,.meta,footer{display:flex;align-items:center;justify-content:space-between}
+.brand,.meta,#play{font:600 12px 'Courier New',monospace;text-transform:uppercase;letter-spacing:2px}
+.brand{gap:14px;fill:#ffc589}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:3px solid #47bcd9;outline-offset:3px}
+#play{border:1px solid #fff4;border-radius:25px;height:44px;min-width:115px;letter-spacing:1px}
+#play:hover{background:#fff2}
+h1{font-size:clamp(60px,8.2vw,134px);font-weight:400;letter-spacing:-.038em;margin:5vh 0 auto;line-height:.96;text-shadow:0 3px 18px #23164355}
+section,dialog{background:#faeace;color:#292039;box-shadow:0 10px 32px #09072055;border-radius:9px}
+section{display:flex;margin-top:22vh;mask:radial-gradient(circle at 0 50%,transparent 9px,black 10px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,black 10px) right/51% 100% no-repeat}
+.route{flex:1;padding:23px 3% 19px}
+.meta{font-size:12px;letter-spacing:1.4px;color:#675350}
+nav{display:flex;margin-top:13px;position:relative;justify-content:space-between}
+nav:before{content:'';position:absolute;top:15px;left:8.333%;right:8.333%;background:#ab9584;height:2px}
+nav button{position:relative;width:16.66%;font-size:clamp(14px,1.35vw,22px);white-space:nowrap;line-height:1.5}
+nav button:before{content:'';display:block;width:10px;height:10px;border:2px solid #635363;border-radius:50%;background:#faeace;margin:9px auto 10px}
+nav .seen:before{background:#403449}
+nav [aria-current],nav button:hover{color:#ae381b}
+nav [aria-current]:before{background:#c44121;border-color:#c44121;box-shadow:0 0 0 3px #faeace,0 0 0 5px #c44121}
+.stub{display:grid;place-items:center;padding:0 3.5%;border-left:2px dashed #cdb99e}
+#read,#next{display:flex;align-items:center;gap:12px;background:#b83c20;color:#fff6df;border-radius:6px;padding:17px 22px;font:600 15px Arial,sans-serif}
+#read:hover,#next:hover{background:#922f19}
+dialog{width:min(90%,530px);padding:48px 40px 30px;border:0}
+dialog::backdrop{background:#08051e88}
+form button{position:absolute;top:8px;right:8px;width:44px;height:44px;font-size:30px}
+h2{font-size:42px;font-weight:400;letter-spacing:-2px;margin:20px 0}
+p{font-size:23px;line-height:1.52;min-height:7em}
+footer{border-top:1px dashed #ad977b;padding-top:20px}
+#prev:disabled{visibility:hidden}
+@media(max-width:850px){
+section{display:block}
+.stub{padding:12px;border-left:0;border-top:2px dashed #cdb99e}
+#read{padding:13px 22px}
+.route{padding:16px 5% 12px}
+main{width:92%;padding:3vh 0}
+}
+@media(max-width:620px){
+.brand{font-size:10px;letter-spacing:1px;gap:6px}
+.brand svg{width:36px}
+#play{min-width:91px;font-size:10px}
+h1{font-size:13.7vw;margin-top:4vh}
+nav button{font-size:0;height:44px}
+nav button:before{margin:0 auto 12px}
+nav{margin:4px 0 0}
+nav:after{content:attr(data-name);position:absolute;top:37px;width:100%;text-align:center;font-size:22px;pointer-events:none}
+.route{padding-bottom:26px}
+.meta{font-size:10px}
+dialog{padding:44px 23px 20px}
+p{font-size:20px}
+#next{padding:14px}
+}
+@media(max-height:550px){main{padding:2vh 0}h1{margin-top:0;font-size:10vh}section{margin-top:30vh}.route{padding-block:9px}nav{margin-top:4px}}
+
+h2:focus{outline:none}
+@media(max-height:550px) and (min-width:621px){
+  section{display:flex;margin-top:auto}
+  .stub{border-top:0;border-left:2px dashed #cdb99e;padding:0 2%}
+  .route{padding:6px 2%}
+  nav button{font-size:12px}
+  nav button:before{margin-bottom:3px}
+  #read{font-size:13px;padding:12px}
+  #read svg{display:none}
+}
+@media(max-height:550px) and (max-width:620px){
+  section{margin-top:auto;display:flex}
+  .stub{border:0;padding:0 14px 0 0}
+  #read{font-size:13px;padding:10px}
+  #read svg,.route .meta{display:none}
+  nav:after{font-size:16px;top:32px}
+  .route{padding:0 10px 12px}
+}

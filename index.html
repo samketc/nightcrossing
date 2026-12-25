@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Crossing · The Coastal Night Mail</title>
+<meta name="description" content="A train, a matchbox, six postcards. Take the coastal night mail to First Light.">
+<link rel="stylesheet" href="style.css">
+<canvas aria-hidden="true"></canvas>
+<main>
+<header>
+<div class="brand"><svg width="52" height="26" viewBox="0 0 52 26" aria-hidden="true"><path d="M1 5h15l4 4H5zm6 6h12l2 4H11zm44-6H36l-4 4h15zm-6 6H33l-2 4h10zM26 1l3 9 7 3-7 3-3 9-3-9-7-3 7-3z"/></svg> Coastal Night Mail</div>
+<button id="play"></button>
+</header>
+<h1>Night Crossing</h1>
+<section aria-label="Train ticket">
+<div class="route">
+<div class="meta"><span>One way &nbsp; / &nbsp; No. 061</span><span aria-live="polite" id="count"></span></div>
+<nav aria-label="Choose a stop"></nav>
+</div>
+<div class="stub">
+<button id="read"><svg width="23" height="18" viewBox="0 0 23 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1" y="1" width="21" height="16" rx="1"/><path d="M1 2l10.5 8L22 2"/></svg>Read postcard</button>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="station">
+<form method="dialog"><button aria-label="Close postcard">×</button></form>
+<div class="meta" id="number"></div>
+<h2 tabindex="-1" id="station"></h2>
+<p></p>
+<footer><button id="prev">← Previous</button><button id="next"></button></footer>
+</dialog>
+<script src="landscape.js"></script>
+<script src="ride.js"></script>
+</html>
